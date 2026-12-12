@@ -1,5 +1,11 @@
 # Working History
 
+## General Preparation
+
+- [ ] Review concepts related to HTTP and REST
+
+- [ ] Read introduction to FastAPI
+
 ## Step 1: Project Scope
 
 **requirements.md**:
@@ -20,4 +26,13 @@ sudo apt install tree # install tree
 
 tree -a # execute the command (various parameters available, e.g. tree -a -L 3 -I '.git|node_modules|.venv|__pycache__')
 ```
+
+- [x] Design APIs
+
+## Step 2: Project Setup
+
+- [x] Update WSL and Ubuntu -> adopted version: 26.04 LTS (with Python 3.14.4)
+
+
+
 

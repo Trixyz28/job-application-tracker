@@ -40,7 +40,35 @@ Foreign keys:
 - ApplicationEvent.ApplicationID -> Application.ID
 
 
- ## Project Structure
+## API Design
+
+The frontend communicates with the backend through HTTP requests. 
+
+| Requirement | Method | Endpoint |
+| ------ | ------ | ------ |
+| A1 - Register account | POST | ------ |
+| A2 - Login | POST | ------ |
+| A3 - Delete account | DELETE | ------ |
+| A4 - Logout | POST | ------ |
+| ------ | ------ | ------ |
+| B1 - Create Application | POST | /applications |
+| B2 - Retrieve Application | GET | /applications/{id} |
+| B3 - Modify Application | POST | ------ |
+| B4 - Delete Application | POST | ------ |
+| B5 - Retrieve Application List | GET | /applications |
+| ------ | ------ | ------ |
+| C1 - Create Event | POST | 	/applications/{id}/events |
+| C2 - Modify Event | POST | /applications/{id}/events/{event_id} |
+| C3 - Delete Event | DELETE | ------ |
+| C4 - Retrieve Event List | GET | ------ |
+| ------ | ------ | ------ |
+| D1 - Statistics | GET | /statistics |
+| D2 - Filtering | GET | ------ |
+
+
+
+
+## Project Structure
 
 The project repository contains both frontend and backend components, along with documentations. 
 
