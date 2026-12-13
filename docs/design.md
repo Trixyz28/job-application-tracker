@@ -4,11 +4,14 @@
 
  | Level | Technology | Purpose
  | ------ | ------ | ------ |
- | Dev Environment | Visual Studio Code | development and debugging |
- | Version Control | Git + GitHub | repository versioning and management |
- | Front-end | Vue.js 3 + TypeScript | responsive user interface |
- | Back-end | Python + FastAPI | REST API and business logic
- | Database | PostgreSQL | data persistence |
+ | Dev Environment | Visual Studio Code | Development and debugging |
+ | Operating Environment | WSL2 + Ubuntu 26.04 LTS | Linux-based development environment |
+ | Version Control | Git + GitHub | Repository versioning and management |
+ | Front-end | Vue.js 3 + TypeScript | Responsive user interface |
+ | Back-end | Python + FastAPI | REST API and business logic |
+ | Python Project Management | uv | Environment and dependency management |
+ | Data Validation | Pydantic | API data validation and serialization |
+ | Database | PostgreSQL | Data persistence |
 
 
  ## Architectural Design
@@ -18,7 +21,8 @@
  - **Application logic layer** supports the system's functionalities by processing client requests and operations. 
  - **Data layer** ensures data persistence.
 
-The system has a variety of components with interactions among them. 
+
+Specifically, the system has a variety of components interacting among them. 
 
 
 ## Database Design
@@ -40,30 +44,31 @@ Foreign keys:
 - ApplicationEvent.ApplicationID -> Application.ID
 
 
+
 ## API Design
 
 The frontend communicates with the backend through HTTP requests. 
 
-| Requirement | Method | Endpoint |
-| ------ | ------ | ------ |
-| A1 - Register account | POST | ------ |
-| A2 - Login | POST | ------ |
-| A3 - Delete account | DELETE | ------ |
-| A4 - Logout | POST | ------ |
-| ------ | ------ | ------ |
-| B1 - Create Application | POST | /applications |
-| B2 - Retrieve Application | GET | /applications/{id} |
-| B3 - Modify Application | POST | ------ |
-| B4 - Delete Application | POST | ------ |
-| B5 - Retrieve Application List | GET | /applications |
-| ------ | ------ | ------ |
-| C1 - Create Event | POST | 	/applications/{id}/events |
-| C2 - Modify Event | POST | /applications/{id}/events/{event_id} |
-| C3 - Delete Event | DELETE | ------ |
-| C4 - Retrieve Event List | GET | ------ |
-| ------ | ------ | ------ |
-| D1 - Statistics | GET | /statistics |
-| D2 - Filtering | GET | ------ |
+| Requirement | Method | Endpoint | Request schema | Response schema | Status Codes
+| ------ | ------ | ------ | ------ | ------ | ------ |
+| A1 - Register account | POST | ------ | ------ | ------ | ------ |
+| A2 - Login | POST | ------ | ------ | ------ | ------ |
+| A3 - Delete account | DELETE | ------ | ------ | ------ | ------ |
+| A4 - Logout | POST | ------ | ------ | ------ | ------ |
+| ------ | ------ | ------ | ------ | ------ | ------ |
+| B1 - Create Application | POST | /applications | ApplicationCreate | ApplicationResponse | 201,422 |
+| B2 - Retrieve Application | GET | /applications/{id} | -- | ApplicationResponse | 200,404,422 |
+| B3 - Modify Application | POST | ------ | ------ | ------ | ------ |
+| B4 - Delete Application | POST | ------ | ------ | ------ | ------ |
+| B5 - Retrieve Application List | GET | /applications | -- | ApplicationResponse[] | 200 |
+| ------ | ------ | ------ | ------ | ------ | ------ |
+| C1 - Create Event | POST | 	/applications/{id}/events | ------ | ------ | ------ |
+| C2 - Modify Event | POST | /applications/{id}/events/{event_id} | ------ | ------ | ------ |
+| C3 - Delete Event | DELETE | ------ | ------ | ------ | ------ |
+| C4 - Retrieve Event List | GET | ------ | ------ | ------ | ------ |
+| ------ | ------ | ------ | ------ | ------ | ------ |
+| D1 - Statistics | GET | /statistics | ------ | ------ | ------ |
+| D2 - Filtering | GET | /applications | Query parameters | ApplicationResponse[] | 200,422 |
 
 
 
@@ -74,12 +79,19 @@ The project repository contains both frontend and backend components, along with
 
 ```text
 job-application-tracker/
+│
 ├── backend/
+│   └── app/
+│       ├── routers/    # Handle HTTP requests
+│       └── schemas/    # Structure and validate exchanged data
+│
 ├── frontend/
+│
 ├── docs/
 │   ├── requirements.md
 │   ├── design.md
 │   └── personal_working_history.md
+│
 ├── .gitignore
 └── README.md
 ```

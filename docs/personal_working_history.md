@@ -2,9 +2,9 @@
 
 ## General Preparation
 
+- [x] Read FastAPI tutorial (https://fastapi.tiangolo.com/tutorial/first-steps/)
 - [ ] Review concepts related to HTTP and REST
 
-- [ ] Read introduction to FastAPI
 
 ## Step 1: Project Scope
 
@@ -32,6 +32,31 @@ tree -a # execute the command (various parameters available, e.g. tree -a -L 3 -
 ## Step 2: Project Setup
 
 - [x] Update WSL and Ubuntu -> adopted version: 26.04 LTS (with Python 3.14.4)
+- [x] Keep the project in Linux environment (to activate with ```code . ```).
+
+### Backend Setup
+
+- [x] Initialize backend FastAPI project with uv: 
+```sh
+uv init --no-package --python 3.14
+uv add "fastapi[standard]"
+```
+- [x] Check that Python extension is installed in VS Code, and select Python interpreter.
+- [x] Turn on local server: ```uv run fastapi dev app/main.py``` and check basic functionalities (/docs, /redo, /openapi.json) in browser. Swagger UI allows to send requests to APIs before completing the frontend implementation. Another way to test relies on ```curl```, such as ```curl (-i) http://localhost:8000/health```. 
+
+At this point the client interacts with **Uvicorn** (ASGI web server receiving requests on port 8000) with HTTP requests / responses, and Uvicorn communicates through ASGI interface with the web application framework **FastAPI**, which handles routing, request validation, response serialization and error handling. 
+
+- [x] Introduce of Pydantic to define data models through classes and type hints. 
+
+## Step 3: Backend Development
+
+- [ ] Organize endpoints with APIRouter: create group of endpoints in app/routers/applications.py, import it in app/main.py, and include it after instantiation of FastAPI application.
+(To be completed later)
+
+- [ ] Define data schemas in app/schemas/applications.py and import them in app/routers/applications.py. Add schemas as response_model to endpoints.
+
+
+
 
 
 
