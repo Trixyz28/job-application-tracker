@@ -58,8 +58,8 @@ The frontend communicates with the backend through HTTP requests.
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | B1 - Create Application | POST | /applications | ApplicationCreate | ApplicationResponse | 201,422 |
 | B2 - Retrieve Application | GET | /applications/{id} | -- | ApplicationResponse | 200,404,422 |
-| B3 - Modify Application | POST | ------ | ------ | ------ | ------ |
-| B4 - Delete Application | POST | ------ | ------ | ------ | ------ |
+| B3 - Modify Application | PATCH | /applications/{id} | ------ | ------ | ------ |
+| B4 - Delete Application | DELETE | /applications/{id} | ------ | ------ | ------ |
 | B5 - Retrieve Application List | GET | /applications | -- | ApplicationResponse[] | 200 |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | C1 - Create Event | POST | 	/applications/{id}/events | ------ | ------ | ------ |
@@ -68,7 +68,7 @@ The frontend communicates with the backend through HTTP requests.
 | C4 - Retrieve Event List | GET | ------ | ------ | ------ | ------ |
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | D1 - Statistics | GET | /statistics | ------ | ------ | ------ |
-| D2 - Filtering | GET | /applications | Query parameters | ApplicationResponse[] | 200,422 |
+| D2 - Filtering | GET | /applications?... | Query parameters | ApplicationResponse[] | 200,422 |
 
 
 

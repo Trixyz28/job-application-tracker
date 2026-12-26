@@ -2,8 +2,8 @@
 
 ## General Preparation
 
-- [x] Read FastAPI tutorial (https://fastapi.tiangolo.com/tutorial/first-steps/)
-- [ ] Review concepts related to HTTP and REST
+- [x] Read FastAPI tutorial (https://fastapi.tiangolo.com/tutorial/first-steps/).
+- [ ] Review concepts related to HTTP and REST: GET / POST / PUT (create or replace a resource at a URI) / PATCH (partially modify a resource) / DELETE. REST-style is more oriented to resources, and the specific operation depends on the chosen HTTP method. Idempotent methods: GET, PUT, DELETE (executing them multiple times produces the same final effect on server).
 
 
 ## Step 1: Project Scope
@@ -27,7 +27,7 @@ sudo apt install tree # install tree
 tree -a # execute the command (various parameters available, e.g. tree -a -L 3 -I '.git|node_modules|.venv|__pycache__')
 ```
 
-- [x] Design APIs
+- [x] Design basic APIs.
 
 ## Step 2: Project Setup
 
@@ -46,14 +46,18 @@ uv add "fastapi[standard]"
 
 At this point the client interacts with **Uvicorn** (ASGI web server receiving requests on port 8000) with HTTP requests / responses, and Uvicorn communicates through ASGI interface with the web application framework **FastAPI**, which handles routing, request validation, response serialization and error handling. 
 
-- [x] Introduce of Pydantic to define data models through classes and type hints. 
+- [x] Introduce **Pydantic** to define data models through classes and type hints. 
 
 ## Step 3: Backend Development
+
+- [x] Start with Applications.
 
 - [ ] Organize endpoints with APIRouter: create group of endpoints in app/routers/applications.py, import it in app/main.py, and include it after instantiation of FastAPI application.
 (To be completed later)
 
 - [ ] Define data schemas in app/schemas/applications.py and import them in app/routers/applications.py. Add schemas as response_model to endpoints.
+
+- [x] Extra: compare between action-oriented (URL defines action), body-based dispatch (action in request body, application logic or RPC library sort the operations) and REST (action in HTTP method) approaches. In action-oriented and REST, the operations are sorted by the framework.
 
 
 
